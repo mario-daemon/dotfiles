@@ -5,6 +5,18 @@ local terminal_marker = "toggle_terminal"
 local terminal_buf
 local previous_buf
 
+
+local function enter_terminal_insert_mode()
+  vim.schedule(function()
+    if terminal_buf
+      and vim.api.nvim_buf_is_valid(terminal_buf)
+      and vim.api.nvim_get_current_buf() == terminal_buf
+    then
+      vim.cmd("startinsert")
+    end
+  end)
+end
+
 local function toggle_terminal()
   local current = vim.api.nvim_get_current_buf()
 
@@ -26,6 +38,8 @@ local function toggle_terminal()
   else
     vim.api.nvim_set_current_buf(terminal_buf)
   end
+
+  enter_terminal_insert_mode()
 end
 
 
