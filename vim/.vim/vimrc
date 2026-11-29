@@ -5,6 +5,7 @@ source $VIMRUNTIME/defaults.vim
 
 
 " OPTIONS
+set clipboard=unnamedplus
 set number
 set relativenumber
 set expandtab "spaces instead of tabs
@@ -12,13 +13,16 @@ set shiftwidth=4
 set softtabstop=4
 set tabstop=4
 
+
 " KEYMAPS
 let mapleader = " "
 nnoremap <leader>cd :Ex<CR>
-" fzf recent files
-nnoremap <C-P> :History<CR>
+" fzf files
+nnoremap <C-P> :Files<CR>
 " fzf ripgrep
 nnoremap <M-C-P> :Rg<CR>
+" fzf recent files
+nnoremap <leader>fh :History<CR>
 
 
 " PLUGINS
@@ -26,19 +30,22 @@ nnoremap <M-C-P> :Rg<CR>
 " function that downloads plugins (needs git installed)
 let s:plugin_dir = expand('~/.vim/plugged')
 function! s:ensure(repo)
-  let name = split(a:repo, '/')[-1]
-  let path = s:plugin_dir . '/' . name
-  if !isdirectory(path)
-    if !isdirectory(s:plugin_dir)
-      call mkdir(s:plugin_dir, 'p')
+    let name = split(a:repo, '/')[-1]
+    let path = s:plugin_dir . '/' . name
+    if !isdirectory(path)
+        if !isdirectory(s:plugin_dir)
+            call mkdir(s:plugin_dir, 'p')
+        endif
+        execute '!git clone --depth=1 https://github.com/' . a:repo . ' ' . shellescape(path)
     endif
-    execute '!git clone --depth=1 https://github.com/' . a:repo . ' ' . shellescape(path)
-  endif
-  execute 'set runtimepath+=' . fnameescape(path)
+    execute 'set runtimepath+=' . fnameescape(path)
 endfunction
 
 call s:ensure('junegunn/fzf')
 call s:ensure('junegunn/fzf.vim')
+
+" FZF configuration
+let $FZF_DEFAULT_OPTS = '--walker=file,hidden' " show hidden files
 
 
 " ------ PERSONAL CHEATSHEET -------
