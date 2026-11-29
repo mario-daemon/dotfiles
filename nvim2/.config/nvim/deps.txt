@@ -1,0 +1,5 @@
+# optional system dependencies
+ripgrep
+fd
+bat
+zoxide
