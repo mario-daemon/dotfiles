@@ -87,6 +87,9 @@ vim.keymap.set({ 'n' }, '<Esc>', '<cmd>nohlsearch<CR>', { silent = true })
 vim.keymap.set("n", "<M-k>", ":m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<M-j>", ":m .+1<CR>==", { desc = "Move line down" })
 
+-- Netrw keybind
+vim.keymap.set("n", "<leader>e", "<cmd>Ex<CR>", { desc = "Open Netrw Explorer" })
+
 -- Fuzzy finder
 vim.keymap.set({ 'n' }, '<C-p>', '<cmd>Fzf combine pickers=files<CR>', { desc = 'fzf files' })
 vim.keymap.set({ 'n' }, '<C-A-p>', '<cmd>Fzf live_grep<CR>', { desc = 'fzf live grep' })
