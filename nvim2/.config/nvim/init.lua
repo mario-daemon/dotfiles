@@ -247,6 +247,9 @@ miniclue.setup({
 
         -- `z` key
         { mode = { 'n', 'x' }, keys = 'z' },
+
+        -- My surround / operator key
+        { mode = 'n', keys = 'c' },
     },
 
     clues = {
@@ -258,6 +261,9 @@ miniclue.setup({
         miniclue.gen_clues.registers(),
         miniclue.gen_clues.windows(),
         miniclue.gen_clues.z(),
+        -- Tell mini.clue what keys exist under 'cs' so it doesn't say "+16 choices"
+        miniclue.gen_clues.builtin_completion(),
+        { mode = 'n', keys = 'cs', desc = '+Surround' },
     },
 })
 require('lualine').setup({
@@ -280,12 +286,12 @@ require('mini.cursorword').setup({
 })
 require('mini.surround').setup({
     mappings = {
-        add = 'ysa', -- Add surrounding in Normal and Visual modes example: "ysaiw'" You Surround Add Inside Word '
-        delete = 'ysd', -- Delete surrounding, example: "ysd'" You Surround Delete '
-        find = 'ysf', -- Find surrounding (to the right)
-        find_left = 'ysF', -- Find surrounding (to the left)
-        highlight = 'ysh', -- Highlight surrounding
-        replace = 'ysr', -- Replace surrounding
+        add = 'csa', -- Add surrounding in Normal and Visual modes example: "ysaiw'" You Surround Add Inside Word '
+        delete = 'csd', -- Delete surrounding, example: "ysd'" You Surround Delete '
+        find = 'csf', -- Find surrounding (to the right)
+        find_left = 'csF', -- Find surrounding (to the left)
+        highlight = 'csh', -- Highlight surrounding
+        replace = 'csr', -- Replace surrounding
         suffix_last = 'l', -- Suffix to search with "prev" method
         suffix_next = 'n', -- Suffix to search with "next" method
     }
