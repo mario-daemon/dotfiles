@@ -1,7 +1,3 @@
-unalias -a 2>/dev/null # breaks stuff like zsh-z
-
-alias z='zshz 2>&1'
-
 alias ls='ls --color=auto'
 alias ll='ls -lh --group-directories-first --color=auto' # long list
 alias la='ls -Alh --group-directories-first --color=auto' # hidden
