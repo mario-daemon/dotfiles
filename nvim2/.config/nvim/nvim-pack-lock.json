@@ -24,6 +24,10 @@
       "rev": "842ae3fe52c49e9724b889790e9d0aaf4110d09a",
       "src": "https://github.com/nvim-mini/mini.cmdline"
     },
+    "mini.completion": {
+      "rev": "cdf8bdff3d98b1ef10dde0a3d4e727358fa89d41",
+      "src": "https://github.com/nvim-mini/mini.completion"
+    },
     "mini.cursorword": {
       "rev": "fee9913b2a3c236704e1b53b54b0392e5769f20c",
       "src": "https://github.com/nvim-mini/mini.cursorword"
@@ -35,6 +39,10 @@
     "mini.surround": {
       "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
       "src": "https://github.com/nvim-mini/mini.surround"
+    },
+    "neoscroll.nvim": {
+      "rev": "c8d29979cb0cb3a2437a8e0ae683fd82f340d3b8",
+      "src": "https://github.com/karb94/neoscroll.nvim"
     },
     "nvim-web-devicons": {
       "rev": "0dc0cfb0c6858041174a53c7aa4adaf65e994b3c",

@@ -51,7 +51,8 @@ vim.opt.softtabstop = 4
 vim.o.tabstop = 4
 
 vim.o.inccommand = 'split'
-vim.o.wrap = false
+vim.o.wrap = true -- wrap on, to scroll between visual lines use gj and gk
+vim.o.smoothscroll = true
 vim.o.splitbelow = true
 vim.o.splitright = true
 
@@ -104,14 +105,15 @@ vim.keymap.set({ 'n' }, '<leader>fq', '<cmd>Fzf helptags<CR>', { desc = 'fzf hel
 
 -- Ctrl-D/Ctrl-U and zL/zH scroll half a screen by default.
 -- I want a little less than that.
+-- also add recentering with zz
 local function scroll_vertical(key)
-    local lines = math.max(1, math.floor(vim.api.nvim_win_get_height(0) / 2) - 2)
-    vim.cmd("normal! " .. lines .. key)
+    local lines = math.max(1, math.floor(vim.api.nvim_win_get_height(0) / 2) - 3)
+    vim.cmd("normal! " .. lines .. key .. "zz")
 end
 
 local function scroll_horizontal(key)
-    local cols = math.max(1, math.floor(vim.api.nvim_win_get_width(0) / 2) - 2)
-    vim.cmd("normal! " .. cols .. key)
+    local cols = math.max(1, math.floor(vim.api.nvim_win_get_width(0) / 2) - 3)
+    vim.cmd("normal! " .. cols .. key .. "zz")
 end
 
 vim.keymap.set("n", "<C-d>", function() scroll_vertical("\4") end)
@@ -183,7 +185,7 @@ vim.pack.add({
     -- Fuzzy picker
     'https://github.com/ibhagwan/fzf-lua',
     -- Autocompletion
-    --'https://github.com/nvim-mini/mini.completion',
+    'https://github.com/nvim-mini/mini.completion', -- better with LSP and snippets enabled, falls back to neovim omnicompletion
     -- Enhanced quickfix/loclist
     --'https://github.com/stevearc/quicker.nvim',
     -- Git integration
@@ -202,6 +204,8 @@ vim.pack.add({
     'https://github.com/nvim-mini/mini.pairs',
     -- Surround functionality
     'https://github.com/nvim-mini/mini.surround',
+    -- animated smooth scrolling
+    'https://github.com/karb94/neoscroll.nvim',
     -- Colorschemes
     'https://github.com/navarasu/onedark.nvim',
     'https://github.com/rootools/darcula.nvim',
@@ -220,7 +224,7 @@ require('fzf-lua').setup {
         hidden = true, -- show hidden files
     },
 }
---require('mini.completion').setup {}
+require('mini.completion').setup()
 --require('quicker').setup {}
 --require('gitsigns').setup {}
 local miniclue = require('mini.clue')
@@ -269,6 +273,9 @@ miniclue.setup({
         -- Tell mini.clue what keys exist under 'cs' so it doesn't say "+16 choices"
         { mode = 'n', keys = 'cs', desc = '+Surround' },
     },
+    window = {
+        config = { width = math.floor(vim.o.columns * 0.35) } -- max fit to 0.35x of the screen
+    },
 })
 require('lualine').setup({
     options = {
@@ -286,7 +293,7 @@ require('lualine').setup({
 
 require('mini.pairs').setup()
 require('mini.cursorword').setup({
-    delay = 0, --ms
+    delay = 1000, --ms
 })
 require('mini.surround').setup({
     mappings = {
@@ -301,6 +308,18 @@ require('mini.surround').setup({
     }
 })
 require('mini.cmdline').setup()
+
+require('neoscroll').setup({
+    mappings = {                 -- Keys to be mapped to their corresponding default scrolling animation
+        '<C-u>', '<C-d>',
+        '<C-b>', '<C-f>',
+        '<C-y>', '<C-e>',
+        'zt', 'zz', 'zb',
+    },
+    duration_multiplier = 0.15,
+    easing = 'linear',
+})
+
 
 -- COLORS
 require("onedark").setup({
@@ -325,3 +344,4 @@ vim.cmd("colorscheme tokyonight")
 
 -- custom terminal thingy
 require("terminal_toggle")
+
