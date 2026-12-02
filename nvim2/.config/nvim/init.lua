@@ -124,6 +124,13 @@ vim.keymap.set("n", "<zH>", function() half_window_width_minus_two("\21") end)
 --
 -- See `:h lua-guide-autocommands`, `:h autocmd`, `:h nvim_create_autocmd()`
 
+-- Disable search highlighting when entering insert mode
+vim.api.nvim_create_autocmd('InsertEnter', {
+  callback = function()
+    vim.cmd.nohlsearch()
+  end,
+})
+
 -- Highlight when yanking (copying) text.
 -- Try it with `yap` in normal mode. See `:h vim.hl.on_yank()`
 vim.api.nvim_create_autocmd('TextYankPost', {
@@ -168,10 +175,6 @@ end, { desc = 'Print the git blame for the current line' })
 -- PLUGINS
 --
 -- See `:h :packadd`, `:h vim.pack`
-
--- Add the "nohlsearch" package to automatically disable search highlighting after
--- 'updatetime' and when going to insert mode.
-vim.cmd('packadd! nohlsearch')
 
 -- Install third-party plugins via "vim.pack.add()".
 vim.pack.add({
