@@ -102,22 +102,22 @@ vim.keymap.set({ 'n' }, '<leader>fc', '<cmd>Fzf command_history<CR>', { desc = '
 vim.keymap.set({ 'n' }, '<leader>fm', '<cmd>Fzf manpages<CR>', { desc = 'fzf manpages' })
 vim.keymap.set({ 'n' }, '<leader>fq', '<cmd>Fzf helptags<CR>', { desc = 'fzf helptags' })
 
--- The default Ctrl-D and Ctrl-U as well as zL and zH scrolling amount is half the screen.
--- However i want it to be a little less than that
-local function half_window_height_minus_two(key)
+-- Ctrl-D/Ctrl-U and zL/zH scroll half a screen by default.
+-- I want a little less than that.
+local function scroll_vertical(key)
     local lines = math.max(1, math.floor(vim.api.nvim_win_get_height(0) / 2) - 2)
-    vim.api.nvim_feedkeys(tostring(lines) .. key, "n", false)
+    vim.cmd("normal! " .. lines .. key)
 end
 
-local function half_window_height_minus_two(key)
-    local lines = math.max(1, math.floor(vim.api.nvim_win_get_width(0) / 2) - 2)
-    vim.api.nvim_feedkeys(tostring(lines) .. key, "n", false)
+local function scroll_horizontal(key)
+    local cols = math.max(1, math.floor(vim.api.nvim_win_get_width(0) / 2) - 2)
+    vim.cmd("normal! " .. cols .. key)
 end
 
-vim.keymap.set("n", "<C-d>", function() half_window_height_minus_two("\4") end)
-vim.keymap.set("n", "<C-u>", function() half_window_height_minus_two("\21") end)
-vim.keymap.set("n", "<zL>", function() half_window_width_minus_two("\4") end)
-vim.keymap.set("n", "<zH>", function() half_window_width_minus_two("\21") end)
+vim.keymap.set("n", "<C-d>", function() scroll_vertical("\4") end)
+vim.keymap.set("n", "<C-u>", function() scroll_vertical("\21") end)
+vim.keymap.set("n", "zL", function() scroll_horizontal("zl") end)
+vim.keymap.set("n", "zH", function() scroll_horizontal("zh") end)
 
 
 -- AUTOCOMMANDS (EVENT HANDLERS)
