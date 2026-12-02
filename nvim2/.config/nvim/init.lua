@@ -187,6 +187,8 @@ vim.pack.add({
     --'https://github.com/lewis6991/gitsigns.nvim',
     -- Which-key
     'https://github.com/nvim-mini/mini.clue',
+    -- Cmdline suggestions, autocorrect, and peeks
+    'https://github.com/nvim-mini/mini.cmdline',
     -- Icons
     'https://github.com/nvim-tree/nvim-web-devicons',
     -- Statusline
@@ -295,6 +297,7 @@ require('mini.surround').setup({
         suffix_next = 'n', -- Suffix to search with "next" method
     }
 })
+require('mini.cmdline').setup()
 
 -- COLORS
 require("onedark").setup({
