@@ -262,7 +262,6 @@ miniclue.setup({
         miniclue.gen_clues.windows(),
         miniclue.gen_clues.z(),
         -- Tell mini.clue what keys exist under 'cs' so it doesn't say "+16 choices"
-        miniclue.gen_clues.builtin_completion(),
         { mode = 'n', keys = 'cs', desc = '+Surround' },
     },
 })

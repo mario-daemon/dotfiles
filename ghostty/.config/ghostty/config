@@ -82,7 +82,7 @@ window-width = 105
 window-height = 25
 window-padding-x = 3
 window-padding-y = 3
-confirm-close-surface = true
+confirm-close-surface = false
 window-inherit-working-directory = false
 
 
