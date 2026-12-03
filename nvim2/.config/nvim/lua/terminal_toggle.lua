@@ -42,7 +42,4 @@ local function toggle_terminal()
   enter_terminal_insert_mode()
 end
 
-
-vim.keymap.set({ "n", "t" }, "<C-ñ>", toggle_terminal, {
-  desc = "Toggle fullscreen terminal",
-})
+vim.api.nvim_create_user_command("ToggleTerminal", toggle_terminal, {})

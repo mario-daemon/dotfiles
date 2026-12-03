@@ -88,10 +88,11 @@ vim.keymap.set({ 'n' }, '<Esc>', '<cmd>nohlsearch<CR>', { silent = true })
 vim.keymap.set("n", "<M-k>", ":m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<M-j>", ":m .+1<CR>==", { desc = "Move line down" })
 
--- Netrw keybind
 vim.keymap.set("n", "<leader>e", "<cmd>Ex<CR>", { desc = "Open Netrw Explorer" })
+vim.keymap.set("n", "<leader>w", "<cmd>set wrap!<cr>", { desc = "Toggle line wrap" })
 
-vim.keymap.set("n", "<leader>uw", "<cmd>set wrap!<cr>", { desc = "Toggle line wrap" })
+vim.keymap.set("n", "<leader>i", "<cmd>ToggleIndent<CR>", { desc = "Toggle spaces/tabs indent" })
+vim.keymap.set({ "n", "t" }, "<C-ñ>", "<cmd>ToggleTerminal<CR>", { desc = "Toggle fullscreen terminal" })
 
 -- Fuzzy finder
 vim.keymap.set({ 'n' }, '<C-p>', '<cmd>Fzf combine pickers=files<CR>', { desc = 'fzf files' })
@@ -130,9 +131,9 @@ vim.keymap.set("n", "zH", function() scroll_horizontal("zh") end)
 
 -- Disable search highlighting when entering insert mode
 vim.api.nvim_create_autocmd('InsertEnter', {
-  callback = function()
-    vim.cmd.nohlsearch()
-  end,
+    callback = function()
+        vim.cmd.nohlsearch()
+    end,
 })
 
 -- Highlight when yanking (copying) text.
@@ -346,4 +347,7 @@ vim.cmd("colorscheme tokyonight")
 
 -- custom terminal thingy
 require("terminal_toggle")
+
+-- custom indentation thingy
+require("indent_toggle")
 
