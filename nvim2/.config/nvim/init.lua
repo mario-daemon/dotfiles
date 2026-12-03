@@ -51,7 +51,7 @@ vim.opt.softtabstop = 4
 vim.o.tabstop = 4
 
 vim.o.inccommand = 'split'
-vim.o.wrap = true -- wrap on, to scroll between visual lines use gj and gk
+vim.o.wrap = false -- wrap on, to scroll between visual lines use gj and gk
 vim.o.smoothscroll = true
 vim.o.splitbelow = true
 vim.o.splitright = true
@@ -90,6 +90,8 @@ vim.keymap.set("n", "<M-j>", ":m .+1<CR>==", { desc = "Move line down" })
 
 -- Netrw keybind
 vim.keymap.set("n", "<leader>e", "<cmd>Ex<CR>", { desc = "Open Netrw Explorer" })
+
+vim.keymap.set("n", "<leader>uw", "<cmd>set wrap!<cr>", { desc = "Toggle line wrap" })
 
 -- Fuzzy finder
 vim.keymap.set({ 'n' }, '<C-p>', '<cmd>Fzf combine pickers=files<CR>', { desc = 'fzf files' })
@@ -316,7 +318,7 @@ require('neoscroll').setup({
         '<C-y>', '<C-e>',
         'zt', 'zz', 'zb',
     },
-    duration_multiplier = 0.15,
+    duration_multiplier = 0.1,
     easing = 'linear',
 })
 
