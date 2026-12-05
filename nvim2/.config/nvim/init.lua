@@ -131,8 +131,11 @@ vim.keymap.set("n", "zH", function() scroll_horizontal("zh") end)
 
 -- Disable search highlighting when entering insert mode
 vim.api.nvim_create_autocmd('InsertEnter', {
+    desc = 'Clear search highlight when entering insert mode',
     callback = function()
-        vim.cmd.nohlsearch()
+        vim.schedule(function()
+            vim.cmd.nohlsearch()
+        end)
     end,
 })
 
@@ -207,8 +210,6 @@ vim.pack.add({
     'https://github.com/nvim-mini/mini.pairs',
     -- Surround functionality
     'https://github.com/nvim-mini/mini.surround',
-    -- animated smooth scrolling
-    'https://github.com/karb94/neoscroll.nvim',
     -- Colorschemes
     'https://github.com/navarasu/onedark.nvim',
     'https://github.com/rootools/darcula.nvim',
@@ -311,18 +312,6 @@ require('mini.surround').setup({
     }
 })
 require('mini.cmdline').setup()
-
-require('neoscroll').setup({
-    mappings = {                 -- Keys to be mapped to their corresponding default scrolling animation
-        '<C-u>', '<C-d>',
-        '<C-b>', '<C-f>',
-        '<C-y>', '<C-e>',
-        'zt', 'zz', 'zb',
-    },
-    duration_multiplier = 0.1,
-    easing = 'linear',
-})
-
 
 -- COLORS
 require("onedark").setup({
