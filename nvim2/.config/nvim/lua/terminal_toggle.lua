@@ -35,11 +35,11 @@ local function toggle_terminal()
     vim.cmd("terminal")
     terminal_buf = vim.api.nvim_get_current_buf()
     vim.b[terminal_buf][terminal_marker] = true
+    enter_terminal_insert_mode()
   else
     vim.api.nvim_set_current_buf(terminal_buf)
   end
 
-  enter_terminal_insert_mode()
 end
 
 vim.api.nvim_create_user_command("ToggleTerminal", toggle_terminal, {})
